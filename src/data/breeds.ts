@@ -94,7 +94,7 @@ export const breeds: Breed[] = [
     size: 5, energy: 5, shedding: 5, trainability: 5, kidFriendly: 4,
     spaceNeed: 4, barking: 3, groomingEffort: 3, exerciseHoursPerDay: 2,
     lifespanYears: 11, hypoallergenic: false, goodWithDogs: 3, noviceFriendly: 2,
-    dogCeoSlug: 'germanshepherd',
+    dogCeoSlug: 'german/shepherd',
     description: 'אינטליגנט, נאמן, ניתן לאילוף לעבודה. דורש בעלים מנוסה ופעילות.',
   },
   {
@@ -334,7 +334,7 @@ export const breeds: Breed[] = [
     size: 2, energy: 3, shedding: 1, trainability: 4, kidFriendly: 5,
     spaceNeed: 1, barking: 3, groomingEffort: 5, exerciseHoursPerDay: 1,
     lifespanYears: 14, hypoallergenic: true, goodWithDogs: 4, noviceFriendly: 5,
-    dogCeoSlug: 'bichon/frise',
+    dogCeoSlug: 'frise/bichon',
     description: 'פלאפי לבן ושמח. היפואלרגני, מצוין למשפחות.',
   },
   {
@@ -434,7 +434,7 @@ export const breeds: Breed[] = [
     size: 3, energy: 4, shedding: 2, trainability: 3, kidFriendly: 3,
     spaceNeed: 3, barking: 2, groomingEffort: 1, exerciseHoursPerDay: 1.5,
     lifespanYears: 12, hypoallergenic: false, goodWithDogs: 2, noviceFriendly: 2,
-    dogCeoSlug: 'terrier/bull',
+    dogCeoSlug: '',
     description: 'ראש ביצה ייחודי, אנרגטי ושמח. עיקש לפעמים, צריך אילוף עקבי.',
   },
   {
@@ -494,7 +494,7 @@ export const breeds: Breed[] = [
     size: 2, energy: 4, shedding: 5, trainability: 4, kidFriendly: 4,
     spaceNeed: 2, barking: 3, groomingEffort: 2, exerciseHoursPerDay: 1.5,
     lifespanYears: 13, hypoallergenic: false, goodWithDogs: 4, noviceFriendly: 4,
-    dogCeoSlug: 'cardigan',
+    dogCeoSlug: 'pembroke',
     description: 'רגליים קצרות, אישיות גדולה. חכם, רועה, מתאים לדירה גדולה.',
   },
   {
@@ -934,7 +934,7 @@ export const breeds: Breed[] = [
     size: 3, energy: 4, shedding: 4, trainability: 3, kidFriendly: 4,
     spaceNeed: 3, barking: 5, groomingEffort: 2, exerciseHoursPerDay: 1.5,
     lifespanYears: 13, hypoallergenic: false, goodWithDogs: 3, noviceFriendly: 3,
-    dogCeoSlug: 'spitz/finnish',
+    dogCeoSlug: '',
     description: 'אדום ויפה, ציד פיני. נובח הרבה (זה תפקידו!), חברותי.',
   },
   {
@@ -944,7 +944,7 @@ export const breeds: Breed[] = [
     size: 2, energy: 3, shedding: 4, trainability: 4, kidFriendly: 4,
     spaceNeed: 2, barking: 4, groomingEffort: 4, exerciseHoursPerDay: 1,
     lifespanYears: 15, hypoallergenic: false, goodWithDogs: 3, noviceFriendly: 4,
-    dogCeoSlug: 'spitz/german',
+    dogCeoSlug: '',
     description: 'גרמני קטן ופרוותי, ערני ושמח. מצוין לדירה ולמשפחות.',
   },
   {

@@ -1,14 +1,19 @@
+import { useId, useState } from 'react';
 import {
   Box,
+  Button,
   Card,
   CardContent,
   CardMedia,
   Chip,
+  Collapse,
   Skeleton,
   Stack,
   Typography,
 } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import BreedDetails from './BreedDetails';
 import type { MatchResult } from '../lib/matcher';
 import { useDogImage } from '../lib/useDogImage';
 
@@ -26,6 +31,8 @@ const RANK_LABELS = ['התאמה ראשונה', 'התאמה שנייה', 'התא
 export default function BreedCard({ result, rank }: Props) {
   const { breed, score, reasons } = result;
   const isWinner = rank === 0;
+  const [open, setOpen] = useState(false);
+  const detailsId = useId();
   const imageHeight = isWinner ? 260 : 200;
   const { url, loading } = useDogImage(breed.dogCeoSlug);
   const displayUrl = url ?? placeholderImage(breed.nameHe);
@@ -33,11 +40,15 @@ export default function BreedCard({ result, rank }: Props) {
   return (
     <Card
       elevation={isWinner ? 6 : 2}
+      // The button inside is the accessible control; its click bubbles up here,
+      // so clicking anywhere on the card toggles the details once.
+      onClick={() => setOpen((o) => !o)}
       sx={{
         borderRadius: 4,
         border: isWinner ? 3 : 0,
         borderColor: 'primary.main',
         overflow: 'hidden',
+        cursor: 'pointer',
         transition: 'transform 0.2s',
         '&:hover': { transform: 'translateY(-4px)' },
       }}
@@ -98,7 +109,7 @@ export default function BreedCard({ result, rank }: Props) {
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ direction: 'ltr', textAlign: 'right' }}
+              sx={{ textAlign: 'left' }} // flipped to right by the RTL plugin
             >
               {breed.nameEn}
             </Typography>
@@ -128,6 +139,36 @@ export default function BreedCard({ result, rank }: Props) {
             <Stat label="תוחלת חיים" value={`${breed.lifespanYears} שנים`} />
           </Stack>
         </Stack>
+
+        <Collapse
+          in={open}
+          id={detailsId}
+          unmountOnExit
+          onClick={(e) => e.stopPropagation()}
+          sx={{ cursor: 'auto' }}
+        >
+          <BreedDetails breed={breed} />
+        </Collapse>
+
+        <Box sx={{ textAlign: 'center', mt: 1.5, mb: -1.5 }}>
+          <Button
+            size="small"
+            aria-expanded={open}
+            aria-controls={open ? detailsId : undefined}
+            aria-label={`${open ? 'פחות מידע' : 'עוד מידע'} על ${breed.nameHe}`}
+            endIcon={
+              <ExpandMoreIcon
+                sx={{
+                  transform: open ? 'rotate(180deg)' : 'none',
+                  transition: 'transform 0.2s',
+                }}
+              />
+            }
+            sx={{ color: 'text.secondary', fontWeight: 500 }}
+          >
+            {open ? 'פחות מידע' : 'עוד מידע'}
+          </Button>
+        </Box>
       </CardContent>
     </Card>
   );
